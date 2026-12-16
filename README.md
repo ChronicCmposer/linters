@@ -36,8 +36,8 @@ Consumers pin each archive in a JSON file (for example
   "name": "linters_rust_x86_64",
   "language": "rust",
   "arch": "x86_64",
-  "version": "0.1.0",
-  "url": "https://<release-host>/linters-rust-linux-x86_64-v0.1.0.tar.gz",
+  "version": "0.1.1",
+  "url": "https://<release-host>/linters-rust-linux-x86_64-v0.1.1.tar.gz",
   "sha256": "<64 lowercase hex digits>",
   "strip_prefix": "linters-rust-linux-x86_64"
 }
@@ -120,6 +120,11 @@ Bazel outputs have fixed, unversioned names with fixed internal prefixes:
   working tree plus an annotated `vX.Y.Z` tag pointing at `HEAD` and stamps the
   real tag and commit. Any docs/code commit changes `GIT_COMMIT`, so rebuild and
   restamp the archives after the final commit.
+
+## Release history
+
+- `v0.1.1` — patch release with refreshed docs/stamps; no tool behavior changes.
+- `v0.1.0` — initial release.
 
 ## Release procedure and asset naming
 
