@@ -40,6 +40,7 @@ for lang in c rust starlark; do
     fi
     dest="$out/linters-${lang}-linux-${arch}-${version}.tar.gz"
     cp "$src" "$dest"
+    chmod 0644 "$dest"
     sha256sum "$dest"
   done
 done
