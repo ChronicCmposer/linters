@@ -6,7 +6,7 @@ sources), declares one cached tool action per unique file, and hands a manifest
 of ``(verdict, log)`` pairs to the Go ``gate_runner`` via
 ``RunEnvironmentInfo``.
 
-``_tool`` runs inside the build action, so it is ``cfg = "exec"``. ``_runner``
+``tool`` runs inside the build action, so it is ``cfg = "exec"``. ``runner``
 is the test executable in the target configuration.
 """
 

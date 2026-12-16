@@ -5,8 +5,8 @@ finds. The gate unions those depsets (deduplicating shared sources), declares
 one cached Phase 2 tool action per unique file, and hands a manifest of
 ``(verdict, log)`` pairs to the Go ``gate_runner`` via ``RunEnvironmentInfo``.
 
-Configuration split (DR-022): ``_tool`` runs inside the build action, so it is
-``cfg = "exec"``. ``_runner`` is the test executable; it stays in the target
+Configuration split (DR-022): ``tool`` runs inside the build action, so it is
+``cfg = "exec"``. ``runner`` is the test executable; it stays in the target
 configuration because ``.bazelrc``'s amd64/arm64 configs run tests on the target
 platform (``--use_target_platform_for_tests``).
 """

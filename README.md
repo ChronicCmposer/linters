@@ -68,18 +68,14 @@ Bazel outputs have fixed, unversioned names with fixed internal prefixes:
    ```sh
    bazel build --config=release //release:release_tars
    ```
-3. For each fixed archive, validate the tag and copy it to the versioned asset
-   name, then compute its SHA-256:
+3. Validate the tag and stage versioned copies plus SHA-256 sums (the script
+   checks the annotated `vX.Y.Z` tag, clean tree, and each archive's
+   `BUILD-INFO.txt` stamp; pass an output directory, default `dist/`):
    ```sh
-   version=$(git describe --tags --exact-match HEAD)
-   for lang in c rust starlark; do
-     for arch in x86_64 aarch64; do
-       cp "bazel-bin/release/linters_${lang}_${arch}.tar.gz" \
-         "linters-${lang}-linux-${arch}-${version}.tar.gz"
-       sha256sum "linters-${lang}-linux-${arch}-${version}.tar.gz"
-     done
-   done
+   tools/release.sh dist
    ```
+   This copies `bazel-bin/release/linters_<lang>_<arch>.tar.gz` to
+   `dist/linters-<lang>-linux-<arch>-<version>.tar.gz` and prints each SHA-256.
 4. Verify archive contents, `0755` executable modes, `BUILD-INFO.txt`, and
    static linkage (`file`, `readelf -l`). Local staging can also be done with
    `bazel run //:publish`, which copies the fixed archives to `~/Downloads`.

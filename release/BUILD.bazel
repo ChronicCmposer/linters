@@ -2,7 +2,7 @@ load("@rules_pkg//pkg:mappings.bzl", "pkg_attributes", "pkg_files", "strip_prefi
 load("@rules_pkg//pkg:tar.bzl", "pkg_tar")
 load("//rules:arch_transition.bzl", "musl_binary")
 load("//rules:build_info.bzl", "build_info")
-load("//rules:publish.bzl", "publish")
+package(default_visibility = ["//visibility:public"])
 
 build_info(
     name = "build_info",
@@ -311,18 +311,6 @@ pkg_tar(
 filegroup(
     name = "release_tars",
     srcs = [
-        ":linters_c_aarch64",
-        ":linters_c_x86_64",
-        ":linters_rust_aarch64",
-        ":linters_rust_x86_64",
-        ":linters_starlark_aarch64",
-        ":linters_starlark_x86_64",
-    ],
-)
-
-publish(
-    name = "publish_release",
-    archives = [
         ":linters_c_aarch64",
         ":linters_c_x86_64",
         ":linters_rust_aarch64",
