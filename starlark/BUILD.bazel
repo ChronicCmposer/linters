@@ -1,0 +1,83 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_test")
+load("//rules/starlark:lint.bzl", "starlark_lint_test")
+
+package(default_visibility = ["//visibility:public"])
+
+go_binary(
+    name = "no_comments_tool",
+    srcs = ["no_comments.go"],
+    pure = "on",
+    deps = [
+        "//third_party/starlark-go:ast",
+        "//third_party/starlark-go:starlark-go",
+    ],
+)
+
+go_test(
+    name = "no_comments_test",
+    size = "small",
+    srcs = [
+        "no_comments.go",
+        "no_comments_test.go",
+    ],
+    deps = [
+        "//third_party/starlark-go:ast",
+        "//third_party/starlark-go:starlark-go",
+    ],
+)
+
+go_binary(
+    name = "no_sh",
+    srcs = ["no_sh.go"],
+    pure = "on",
+    deps = [
+        "//third_party/starlark-go:ast",
+        "//third_party/starlark-go:starlark-go",
+    ],
+)
+
+go_test(
+    name = "no_sh_test",
+    size = "small",
+    srcs = [
+        "no_sh.go",
+        "no_sh_test.go",
+    ],
+    deps = [
+        "//third_party/starlark-go:ast",
+        "//third_party/starlark-go:starlark-go",
+    ],
+)
+
+go_binary(
+    name = "lint_test_runner",
+    srcs = ["runner.go"],
+    pure = "on",
+)
+
+go_test(
+    name = "lint_test_runner_test",
+    size = "small",
+    srcs = [
+        "runner.go",
+        "runner_test.go",
+    ],
+)
+
+starlark_lint_test(
+    name = "no_comments_rule_test",
+    size = "small",
+    srcs = ["//rules/starlark:lint.bzl"],
+    names = ["rules/starlark/lint.bzl"],
+    tool = ":no_comments_tool",
+    runner = ":lint_test_runner",
+)
+
+starlark_lint_test(
+    name = "no_sh_rule_test",
+    size = "small",
+    srcs = ["//rules/starlark:lint.bzl"],
+    names = ["rules/starlark/lint.bzl"],
+    tool = ":no_sh",
+    runner = ":lint_test_runner",
+)

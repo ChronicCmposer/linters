@@ -1,0 +1,10 @@
+{
+  "name": "ra_ap_rustc_lexer",
+  "crate": "ra-ap-rustc_lexer",
+  "version": "0.100.0",
+  "url": "https://static.crates.io/crates/ra-ap-rustc_lexer/ra-ap-rustc_lexer-0.100.0.crate",
+  "sha256": "c8358702c2a510ea84ba5801ddc047d9ad9520902cfb0e6173277610cdce2c9c",
+  "strip_prefix": "ra-ap-rustc_lexer-0.100.0",
+  "license": "MIT / Apache-2.0",
+  "build_content": "load(\"@rules_rs//rs:rust_library.bzl\", \"rust_library\")\n\npackage(default_visibility = [\"//visibility:public\"])\n\nrust_library(\n    name = \"ra_ap_rustc_lexer\",\n    srcs = glob([\"src/**/*.rs\"]),\n    crate_name = \"ra_ap_rustc_lexer\",\n    crate_root = \"src/lib.rs\",\n    # Upstream rustc_lexer ships edition 2024 (verified in its Cargo.toml).\n    edition = \"2024\",\n    rustc_flags = [\n        \"--check-cfg=cfg(test)\",\n    ],\n    version = \"{{version}}\",\n    deps = [\n        \"@memchr//:memchr\",\n        \"@unicode_properties//:unicode_properties\",\n        \"@unicode_xid//:unicode_xid\",\n    ],\n)\n"
+}

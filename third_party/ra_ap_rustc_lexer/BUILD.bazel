@@ -1,0 +1,6 @@
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "ra_ap_rustc_lexer-module-extension.bzl",
+    "pin.json",
+])

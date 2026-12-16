@@ -1,0 +1,13 @@
+load("//rules:publish.bzl", "publish")
+
+publish(
+    name = "publish",
+    archives = [
+        "//release:linters_c_aarch64",
+        "//release:linters_c_x86_64",
+        "//release:linters_rust_aarch64",
+        "//release:linters_rust_x86_64",
+        "//release:linters_starlark_aarch64",
+        "//release:linters_starlark_x86_64",
+    ],
+)

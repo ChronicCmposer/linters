@@ -1,0 +1,38 @@
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_go//go:def.bzl", "go_binary")
+load("@rules_rs//rs:rust_binary.bzl", "rust_binary")
+
+alias(
+    name = "x86_64_musl",
+    actual = "@zig_sdk//libc_aware/toolchain:linux_amd64_musl",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "aarch64_musl",
+    actual = "@zig_sdk//libc_aware/toolchain:linux_arm64_musl",
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "smoke_c",
+    srcs = ["smoke.c"],
+    copts = ["-fno-sanitize=undefined"],
+    linkopts = ["-static", "-fno-sanitize=undefined"],
+    linkstatic = True,
+    visibility = ["//visibility:public"],
+)
+
+rust_binary(
+    name = "smoke_rust",
+    srcs = ["smoke.rs"],
+    edition = "2024",
+    visibility = ["//visibility:public"],
+)
+
+go_binary(
+    name = "smoke_go",
+    srcs = ["smoke.go"],
+    pure = "on",
+    visibility = ["//visibility:public"],
+)

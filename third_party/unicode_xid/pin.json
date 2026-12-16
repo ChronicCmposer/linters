@@ -1,0 +1,10 @@
+{
+  "name": "unicode_xid",
+  "crate": "unicode-xid",
+  "version": "0.2.6",
+  "url": "https://static.crates.io/crates/unicode-xid/unicode-xid-0.2.6.crate",
+  "sha256": "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853",
+  "strip_prefix": "unicode-xid-0.2.6",
+  "license": "MIT OR Apache-2.0",
+  "build_content": "load(\"@rules_rs//rs:rust_library.bzl\", \"rust_library\")\n\npackage(default_visibility = [\"//visibility:public\"])\n\nrust_library(\n    name = \"unicode_xid\",\n    srcs = glob([\"src/**/*.rs\"]),\n    crate_name = \"unicode_xid\",\n    crate_root = \"src/lib.rs\",\n    # Upstream Cargo.toml has no edition key, which means edition 2015.\n    edition = \"2015\",\n    rustc_flags = [\n        \"--check-cfg=cfg(feature, values(\\\"bench\\\",\\\"default\\\",\\\"no_std\\\"))\",\n        \"--check-cfg=cfg(test)\",\n    ],\n    version = \"{{version}}\",\n)\n"
+}

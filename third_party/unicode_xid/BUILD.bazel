@@ -1,0 +1,6 @@
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "unicode_xid-module-extension.bzl",
+    "pin.json",
+])

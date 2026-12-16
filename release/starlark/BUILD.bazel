@@ -1,0 +1,18 @@
+package(default_visibility = ["//visibility:public"])
+
+exports_files(["BUILD.bazel"])
+
+filegroup(
+    name = "no_comments_tool",
+    srcs = glob(["bin/no_comments_tool"], allow_empty = True),
+)
+
+filegroup(
+    name = "no_sh",
+    srcs = glob(["bin/no_sh"], allow_empty = True),
+)
+
+filegroup(
+    name = "lint_test_runner",
+    srcs = glob(["bin/lint_test_runner"], allow_empty = True),
+)

@@ -1,0 +1,333 @@
+load("@rules_pkg//pkg:mappings.bzl", "pkg_attributes", "pkg_files", "strip_prefix")
+load("@rules_pkg//pkg:tar.bzl", "pkg_tar")
+load("//rules:arch_transition.bzl", "musl_binary")
+load("//rules:build_info.bzl", "build_info")
+load("//rules:publish.bzl", "publish")
+
+build_info(
+    name = "build_info",
+    out = "BUILD-INFO.txt",
+)
+
+musl_binary(
+    name = "c_no_comments_tool_x86_64",
+    out = "c_x86_64/c_no_comments_tool",
+    target = "//c:no_comments_tool",
+    to_arch = "x86_64",
+)
+
+musl_binary(
+    name = "c_gate_runner_x86_64",
+    out = "c_x86_64/gate_runner",
+    target = "//c:gate_runner",
+    to_arch = "x86_64",
+)
+
+musl_binary(
+    name = "c_no_comments_tool_aarch64",
+    out = "c_aarch64/c_no_comments_tool",
+    target = "//c:no_comments_tool",
+    to_arch = "aarch64",
+)
+
+musl_binary(
+    name = "c_gate_runner_aarch64",
+    out = "c_aarch64/gate_runner",
+    target = "//c:gate_runner",
+    to_arch = "aarch64",
+)
+
+musl_binary(
+    name = "rust_no_comments_tool_x86_64",
+    out = "rust_x86_64/rust_no_comments_tool",
+    target = "//rust:no_comments_tool",
+    to_arch = "x86_64",
+)
+
+musl_binary(
+    name = "rust_gate_runner_x86_64",
+    out = "rust_x86_64/gate_runner",
+    target = "//rust:gate_runner",
+    to_arch = "x86_64",
+)
+
+musl_binary(
+    name = "rust_no_comments_tool_aarch64",
+    out = "rust_aarch64/rust_no_comments_tool",
+    target = "//rust:no_comments_tool",
+    to_arch = "aarch64",
+)
+
+musl_binary(
+    name = "rust_gate_runner_aarch64",
+    out = "rust_aarch64/gate_runner",
+    target = "//rust:gate_runner",
+    to_arch = "aarch64",
+)
+
+musl_binary(
+    name = "starlark_no_comments_tool_x86_64",
+    out = "starlark_x86_64/no_comments_tool",
+    target = "//starlark:no_comments_tool",
+    to_arch = "x86_64",
+)
+
+musl_binary(
+    name = "starlark_no_sh_x86_64",
+    out = "starlark_x86_64/no_sh",
+    target = "//starlark:no_sh",
+    to_arch = "x86_64",
+)
+
+musl_binary(
+    name = "starlark_lint_test_runner_x86_64",
+    out = "starlark_x86_64/lint_test_runner",
+    target = "//starlark:lint_test_runner",
+    to_arch = "x86_64",
+)
+
+musl_binary(
+    name = "starlark_no_comments_tool_aarch64",
+    out = "starlark_aarch64/no_comments_tool",
+    target = "//starlark:no_comments_tool",
+    to_arch = "aarch64",
+)
+
+musl_binary(
+    name = "starlark_no_sh_aarch64",
+    out = "starlark_aarch64/no_sh",
+    target = "//starlark:no_sh",
+    to_arch = "aarch64",
+)
+
+musl_binary(
+    name = "starlark_lint_test_runner_aarch64",
+    out = "starlark_aarch64/lint_test_runner",
+    target = "//starlark:lint_test_runner",
+    to_arch = "aarch64",
+)
+
+pkg_files(
+    name = "build_info_file",
+    srcs = [":build_info"],
+    attributes = pkg_attributes(mode = "0644"),
+    strip_prefix = strip_prefix.files_only(),
+)
+
+pkg_files(
+    name = "c_rules",
+    srcs = [
+        "//rules/c:discover.bzl",
+        "//rules/c:lint.bzl",
+    ],
+    attributes = pkg_attributes(mode = "0644"),
+    prefix = "rules/c",
+    strip_prefix = strip_prefix.files_only(),
+)
+
+pkg_files(
+    name = "c_root",
+    srcs = ["//release/c:BUILD.bazel"],
+    attributes = pkg_attributes(mode = "0644"),
+    strip_prefix = strip_prefix.files_only(),
+)
+
+pkg_files(
+    name = "c_x86_64_bins",
+    srcs = [
+        ":c_gate_runner_x86_64",
+        ":c_no_comments_tool_x86_64",
+    ],
+    attributes = pkg_attributes(mode = "0755"),
+    prefix = "bin",
+    strip_prefix = strip_prefix.files_only(),
+)
+
+pkg_files(
+    name = "c_aarch64_bins",
+    srcs = [
+        ":c_gate_runner_aarch64",
+        ":c_no_comments_tool_aarch64",
+    ],
+    attributes = pkg_attributes(mode = "0755"),
+    prefix = "bin",
+    strip_prefix = strip_prefix.files_only(),
+)
+
+pkg_tar(
+    name = "linters_c_x86_64",
+    extension = "tar.gz",
+    package_dir = "linters-c-linux-x86_64",
+    srcs = [
+        ":build_info_file",
+        ":c_root",
+        ":c_rules",
+        ":c_x86_64_bins",
+    ],
+)
+
+pkg_tar(
+    name = "linters_c_aarch64",
+    extension = "tar.gz",
+    package_dir = "linters-c-linux-aarch64",
+    srcs = [
+        ":build_info_file",
+        ":c_root",
+        ":c_rules",
+        ":c_aarch64_bins",
+    ],
+)
+
+pkg_files(
+    name = "rust_rules",
+    srcs = [
+        "//rules/rust:discover.bzl",
+        "//rules/rust:lint.bzl",
+    ],
+    attributes = pkg_attributes(mode = "0644"),
+    prefix = "rules/rust",
+    strip_prefix = strip_prefix.files_only(),
+)
+
+pkg_files(
+    name = "rust_root",
+    srcs = ["//release/rust:BUILD.bazel"],
+    attributes = pkg_attributes(mode = "0644"),
+    strip_prefix = strip_prefix.files_only(),
+)
+
+pkg_files(
+    name = "rust_x86_64_bins",
+    srcs = [
+        ":rust_gate_runner_x86_64",
+        ":rust_no_comments_tool_x86_64",
+    ],
+    attributes = pkg_attributes(mode = "0755"),
+    prefix = "bin",
+    strip_prefix = strip_prefix.files_only(),
+)
+
+pkg_files(
+    name = "rust_aarch64_bins",
+    srcs = [
+        ":rust_gate_runner_aarch64",
+        ":rust_no_comments_tool_aarch64",
+    ],
+    attributes = pkg_attributes(mode = "0755"),
+    prefix = "bin",
+    strip_prefix = strip_prefix.files_only(),
+)
+
+pkg_tar(
+    name = "linters_rust_x86_64",
+    extension = "tar.gz",
+    package_dir = "linters-rust-linux-x86_64",
+    srcs = [
+        ":build_info_file",
+        ":rust_root",
+        ":rust_rules",
+        ":rust_x86_64_bins",
+    ],
+)
+
+pkg_tar(
+    name = "linters_rust_aarch64",
+    extension = "tar.gz",
+    package_dir = "linters-rust-linux-aarch64",
+    srcs = [
+        ":build_info_file",
+        ":rust_root",
+        ":rust_rules",
+        ":rust_aarch64_bins",
+    ],
+)
+
+pkg_files(
+    name = "starlark_rules",
+    srcs = [
+        "//rules/starlark:discover.bzl",
+        "//rules/starlark:lint.bzl",
+    ],
+    attributes = pkg_attributes(mode = "0644"),
+    prefix = "rules/starlark",
+    strip_prefix = strip_prefix.files_only(),
+)
+
+pkg_files(
+    name = "starlark_root",
+    srcs = ["//release/starlark:BUILD.bazel"],
+    attributes = pkg_attributes(mode = "0644"),
+    strip_prefix = strip_prefix.files_only(),
+)
+
+pkg_files(
+    name = "starlark_x86_64_bins",
+    srcs = [
+        ":starlark_lint_test_runner_x86_64",
+        ":starlark_no_comments_tool_x86_64",
+        ":starlark_no_sh_x86_64",
+    ],
+    attributes = pkg_attributes(mode = "0755"),
+    prefix = "bin",
+    strip_prefix = strip_prefix.files_only(),
+)
+
+pkg_files(
+    name = "starlark_aarch64_bins",
+    srcs = [
+        ":starlark_lint_test_runner_aarch64",
+        ":starlark_no_comments_tool_aarch64",
+        ":starlark_no_sh_aarch64",
+    ],
+    attributes = pkg_attributes(mode = "0755"),
+    prefix = "bin",
+    strip_prefix = strip_prefix.files_only(),
+)
+
+pkg_tar(
+    name = "linters_starlark_x86_64",
+    extension = "tar.gz",
+    package_dir = "linters-starlark-linux-x86_64",
+    srcs = [
+        ":build_info_file",
+        ":starlark_root",
+        ":starlark_rules",
+        ":starlark_x86_64_bins",
+    ],
+)
+
+pkg_tar(
+    name = "linters_starlark_aarch64",
+    extension = "tar.gz",
+    package_dir = "linters-starlark-linux-aarch64",
+    srcs = [
+        ":build_info_file",
+        ":starlark_root",
+        ":starlark_rules",
+        ":starlark_aarch64_bins",
+    ],
+)
+
+filegroup(
+    name = "release_tars",
+    srcs = [
+        ":linters_c_aarch64",
+        ":linters_c_x86_64",
+        ":linters_rust_aarch64",
+        ":linters_rust_x86_64",
+        ":linters_starlark_aarch64",
+        ":linters_starlark_x86_64",
+    ],
+)
+
+publish(
+    name = "publish_release",
+    archives = [
+        ":linters_c_aarch64",
+        ":linters_c_x86_64",
+        ":linters_rust_aarch64",
+        ":linters_rust_x86_64",
+        ":linters_starlark_aarch64",
+        ":linters_starlark_x86_64",
+    ],
+)

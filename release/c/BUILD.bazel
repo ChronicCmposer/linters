@@ -1,0 +1,13 @@
+package(default_visibility = ["//visibility:public"])
+
+exports_files(["BUILD.bazel"])
+
+filegroup(
+    name = "no_comments_tool",
+    srcs = glob(["bin/c_no_comments_tool"], allow_empty = True),
+)
+
+filegroup(
+    name = "gate_runner",
+    srcs = glob(["bin/gate_runner"], allow_empty = True),
+)

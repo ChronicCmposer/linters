@@ -1,0 +1,10 @@
+{
+  "name": "unicode_properties",
+  "crate": "unicode-properties",
+  "version": "0.1.5",
+  "url": "https://static.crates.io/crates/unicode-properties/unicode-properties-0.1.5.crate",
+  "sha256": "993ad287eb20e8ba755312801cfe1413e0f25d604075863acaddca10b04c1833",
+  "strip_prefix": "unicode-properties-0.1.5",
+  "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+  "build_content": "load(\"@rules_rs//rs:rust_library.bzl\", \"rust_library\")\n\npackage(default_visibility = [\"//visibility:public\"])\n\nrust_library(\n    name = \"unicode_properties\",\n    srcs = glob([\"src/**/*.rs\"]),\n    # The consumer (ra_ap_rustc_lexer) sets default-features = false with\n    # features = [\"emoji\"], so enable only emoji here.\n    crate_features = [\"emoji\"],\n    crate_name = \"unicode_properties\",\n    crate_root = \"src/lib.rs\",\n    # Upstream defaults to general-category + emoji; only emoji is needed and\n    # its crate is edition 2021.\n    edition = \"2021\",\n    rustc_flags = [\n        \"--check-cfg=cfg(feature, values(\\\"default\\\",\\\"emoji\\\",\\\"general-category\\\"))\",\n        \"--check-cfg=cfg(test)\",\n    ],\n    version = \"{{version}}\",\n)\n"
+}
