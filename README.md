@@ -97,15 +97,15 @@ bazel build --workspace_status_command=/bin/true //tools/workspace_status:worksp
 Run the unit tests and self-lint gates under each release platform:
 
 ```sh
-bazel test --platforms=//platforms:linux_aarch64_musl //c/... //rust/... //starlark/... //third_party/... //tools/...
-bazel test --platforms=//platforms:linux_x86_64_musl //c/... //rust/... //starlark/... //third_party/... //tools/...
+bazel test --config=aarch64 //c/... //rust/... //starlark/... //third_party/... //tools/...
+bazel test --config=x86_64 //c/... //rust/... //starlark/... //third_party/... //tools/...
 ```
 
 Build the smoke binaries and release archives:
 
 ```sh
-bazel build --platforms=//platforms:linux_aarch64_musl //toolchains:smoke_c //toolchains:smoke_rust //toolchains:smoke_go
-bazel build --platforms=//platforms:linux_x86_64_musl //toolchains:smoke_c //toolchains:smoke_rust //toolchains:smoke_go
+bazel build --config=aarch64 //toolchains:smoke_c //toolchains:smoke_rust //toolchains:smoke_go
+bazel build --config=x86_64 //toolchains:smoke_c //toolchains:smoke_rust //toolchains:smoke_go
 bazel build --config=release //release:release_tars
 ```
 
