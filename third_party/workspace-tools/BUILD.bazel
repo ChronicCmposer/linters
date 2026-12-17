@@ -1,0 +1,43 @@
+load(":materialize.bzl", "materialize_executable", "unsupported_platform")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "materialize.bzl",
+    "pin_amd64.json",
+    "pin_arm64.json",
+    "workspace-tools-module-extension.bzl",
+])
+
+unsupported_platform(
+    name = "unsupported_platform",
+    tags = ["manual"],
+)
+
+filegroup(
+    name = "workspace_status_bin",
+    srcs = select({
+        "//platforms:aarch64": ["@workspace-tools-arm64//:workspace_status"],
+        "//platforms:x86_64": ["@workspace-tools-amd64//:workspace_status"],
+        "//conditions:default": [":unsupported_platform"],
+    }),
+)
+
+filegroup(
+    name = "publish_bin",
+    srcs = select({
+        "//platforms:aarch64": ["@workspace-tools-arm64//:publish"],
+        "//platforms:x86_64": ["@workspace-tools-amd64//:publish"],
+        "//conditions:default": [":unsupported_platform"],
+    }),
+)
+
+materialize_executable(
+    name = "workspace_status",
+    src = ":workspace_status_bin",
+)
+
+materialize_executable(
+    name = "publish",
+    src = ":publish_bin",
+)

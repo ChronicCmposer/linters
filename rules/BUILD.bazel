@@ -4,5 +4,4 @@ exports_files([
     "arch_transition.bzl",
     "build_info.bzl",
     "publish.bzl",
-    "publish.go",
 ])

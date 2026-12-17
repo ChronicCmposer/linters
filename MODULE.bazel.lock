@@ -365,6 +365,27 @@
         }
       }
     },
+    "//third_party/workspace-tools:workspace-tools-module-extension.bzl%workspace_tools": {
+      "general": {
+        "bzlTransitiveDigest": "Z57qCQRkQ0vyKOi+tWKA1i72B9wbhrZgp8f9wOpkCQU=",
+        "usagesDigest": "FcsxVSYiPkykmGstFoQ4Xc3dB+GAbCnmlfLz/nuWPto=",
+        "recordedInputs": [],
+        "generatedRepoSpecs": {
+          "workspace-tools-amd64": {
+            "repoRuleId": "@@//third_party/workspace-tools:workspace-tools-module-extension.bzl%_workspace_tools_archive",
+            "attributes": {
+              "pin": "@@//third_party/workspace-tools:pin_amd64.json"
+            }
+          },
+          "workspace-tools-arm64": {
+            "repoRuleId": "@@//third_party/workspace-tools:workspace-tools-module-extension.bzl%_workspace_tools_archive",
+            "attributes": {
+              "pin": "@@//third_party/workspace-tools:pin_arm64.json"
+            }
+          }
+        }
+      }
+    },
     "@@rules_kotlin+//src/main/starlark/core/repositories:bzlmod_setup.bzl%rules_kotlin_extensions": {
       "general": {
         "bzlTransitiveDigest": "WDuVCwqV73DvcHB5Of+02lhUZgPxr9MqtpvMRyUi0eQ=",
