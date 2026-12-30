@@ -18,7 +18,7 @@ on it as a Bazel module; they fetch the built archives and load the
 - `rules/publish.bzl` — executable publish rule wrapping the pinned
   `workspace-tools` publish binary (archives under runfiles `releases/` plus a
   target-label manifest).
-- `c/`, `rust/`, `starlark/` — tool sources, unit tests, and source-build
+- `c/`, `go/`, `rust/`, `starlark/` — tool sources, unit tests, and source-build
   targets.
 - `third_party/` — per-dependency pinned tool-only dependencies
   (`starlark-go`, `llvm-clang`, `ra_ap_rustc_lexer` and its transitive Rust
@@ -49,8 +49,8 @@ Consumers pin each archive in a JSON file (for example
 
 - `name` must match the repository-extension tag name
   (`linters_<language>_<arch>`).
-- `language` is one of `c`, `rust`, `starlark`; `arch` is one of `x86_64`,
-  `aarch64`.
+- `language` is one of `c`, `go`, `rust`, `starlark`; `arch` is one of
+  `x86_64`, `aarch64`.
 - `url` must be `https://` or a local `file:///` staging URL; its basename
   must be `linters-<language>-linux-<arch>-v<version>.tar.gz`.
 - `strip_prefix` must be `linters-<language>-linux-<arch>`.
@@ -66,7 +66,8 @@ Each archive contains a top-level directory
 
 - `BUILD.bazel`, `BUILD-INFO.txt`
 - `bin/<tool>` executables (mode `0755`): `c_no_comments_tool` + `gate_runner`
-  for C, `rust_no_comments_tool` + `gate_runner` for Rust, and
+  for C, `go_no_comments_tool` + `lint_test_runner` for Go,
+  `rust_no_comments_tool` + `gate_runner` for Rust, and
   `no_comments_tool` + `no_sh` + `lint_test_runner` for Starlark
 - `rules/<language>/{lint.bzl,discover.bzl}`
 
@@ -101,8 +102,8 @@ bazel build --workspace_status_command=/bin/true //third_party/workspace-tools:w
 Run the unit tests and self-lint gates under each release platform:
 
 ```sh
-bazel test --config=aarch64 //c/... //rust/... //starlark/... //third_party/... //tools/...
-bazel test --config=x86_64 //c/... //rust/... //starlark/... //third_party/... //tools/...
+bazel test --config=aarch64 //c/... //go/... //rust/... //starlark/... //third_party/... //tools/...
+bazel test --config=x86_64 //c/... //go/... //rust/... //starlark/... //third_party/... //tools/...
 ```
 
 Build the smoke binaries and release archives:
@@ -161,10 +162,11 @@ until that tag exists.
    bazel run --config=release //:publish
    ```
    Asset names are `linters-<lang>-linux-<arch>-v<version>.tar.gz` for
-   `<lang>` in `c`, `rust`, `starlark` and `<arch>` in `x86_64`, `aarch64`.
+   `<lang>` in `c`, `go`, `rust`, `starlark` and `<arch>` in `x86_64`,
+   `aarch64`.
    There is no shell staging script; all staging checks live in the shared
    `workspace-tools` publish binary.
-4. Verify all six archives: names, fixed internal prefix, `BUILD.bazel`,
+4. Verify all eight archives: names, fixed internal prefix, `BUILD.bazel`,
    `BUILD-INFO.txt` matching `GIT_TAG`/`GIT_COMMIT`,
    `rules/<lang>/{lint.bzl,discover.bzl}`, expected `bin/*` entries only,
    executable `0755` modes, static ELF linkage and correct architecture.

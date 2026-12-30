@@ -66,6 +66,34 @@ musl_binary(
 )
 
 musl_binary(
+    name = "go_no_comments_tool_x86_64",
+    out = "go_x86_64/go_no_comments_tool",
+    target = "//go:no_comments_tool",
+    to_arch = "x86_64",
+)
+
+musl_binary(
+    name = "go_lint_test_runner_x86_64",
+    out = "go_x86_64/lint_test_runner",
+    target = "//go:lint_test_runner",
+    to_arch = "x86_64",
+)
+
+musl_binary(
+    name = "go_no_comments_tool_aarch64",
+    out = "go_aarch64/go_no_comments_tool",
+    target = "//go:no_comments_tool",
+    to_arch = "aarch64",
+)
+
+musl_binary(
+    name = "go_lint_test_runner_aarch64",
+    out = "go_aarch64/lint_test_runner",
+    target = "//go:lint_test_runner",
+    to_arch = "aarch64",
+)
+
+musl_binary(
     name = "starlark_no_comments_tool_x86_64",
     out = "starlark_x86_64/no_comments_tool",
     target = "//starlark:no_comments_tool",
@@ -243,6 +271,70 @@ pkg_tar(
 )
 
 pkg_files(
+    name = "go_rules",
+    srcs = [
+        "//rules/go:discover.bzl",
+        "//rules/go:lint.bzl",
+    ],
+    attributes = pkg_attributes(mode = "0644"),
+    prefix = "rules/go",
+    strip_prefix = strip_prefix.files_only(),
+)
+
+pkg_files(
+    name = "go_root",
+    srcs = ["//release/go:BUILD.bazel"],
+    attributes = pkg_attributes(mode = "0644"),
+    strip_prefix = strip_prefix.files_only(),
+)
+
+pkg_files(
+    name = "go_x86_64_bins",
+    srcs = [
+        ":go_lint_test_runner_x86_64",
+        ":go_no_comments_tool_x86_64",
+    ],
+    attributes = pkg_attributes(mode = "0755"),
+    prefix = "bin",
+    strip_prefix = strip_prefix.files_only(),
+)
+
+pkg_files(
+    name = "go_aarch64_bins",
+    srcs = [
+        ":go_lint_test_runner_aarch64",
+        ":go_no_comments_tool_aarch64",
+    ],
+    attributes = pkg_attributes(mode = "0755"),
+    prefix = "bin",
+    strip_prefix = strip_prefix.files_only(),
+)
+
+pkg_tar(
+    name = "linters_go_x86_64",
+    extension = "tar.gz",
+    package_dir = "linters-go-linux-x86_64",
+    srcs = [
+        ":build_info_file",
+        ":go_root",
+        ":go_rules",
+        ":go_x86_64_bins",
+    ],
+)
+
+pkg_tar(
+    name = "linters_go_aarch64",
+    extension = "tar.gz",
+    package_dir = "linters-go-linux-aarch64",
+    srcs = [
+        ":build_info_file",
+        ":go_root",
+        ":go_rules",
+        ":go_aarch64_bins",
+    ],
+)
+
+pkg_files(
     name = "starlark_rules",
     srcs = [
         "//rules/starlark:discover.bzl",
@@ -313,6 +405,8 @@ filegroup(
     srcs = [
         ":linters_c_aarch64",
         ":linters_c_x86_64",
+        ":linters_go_aarch64",
+        ":linters_go_x86_64",
         ":linters_rust_aarch64",
         ":linters_rust_x86_64",
         ":linters_starlark_aarch64",

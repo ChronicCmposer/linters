@@ -1,0 +1,4 @@
+package main
+
+// fixture comment
+func main() {}
