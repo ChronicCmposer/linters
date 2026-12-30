@@ -1,0 +1,15 @@
+--- a/cc/private/toolchain/cc_configure.bzl
++++ b/cc/private/toolchain/cc_configure.bzl
+@@ -20,11 +20,7 @@
+ def _should_disable_toolchain(repository_ctx):
+     """Returns true if the toolchain should be disabled for this host."""
+ 
+-    # apple_support provides the macOS toolchain.
+-    return (
+-        repository_ctx.os.name.startswith("mac os") or
+-        repository_ctx.os.environ.get("BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN") == "1"
+-    )
++    return True
+ 
+ def cc_autoconf_toolchains_impl(repository_ctx):
+     """Generate BUILD file with 'toolchain' targets for the local host C++ toolchain.

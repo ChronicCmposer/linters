@@ -1,3 +1,6 @@
 package(default_visibility = ["//visibility:public"])
 
-exports_files(["rules_rust_static_link_arg.patch"])
+exports_files([
+    "rules_cc_disable_host_autoconfig.patch",
+    "rules_rust_static_link_arg.patch",
+])

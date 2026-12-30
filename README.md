@@ -128,6 +128,7 @@ Bazel outputs have fixed, unversioned names with fixed internal prefixes:
 
 ## Release history
 
+- `v0.1.3` — complete C, Go, Rust, and Starlark release archives; hermetic release build uses the zig glibc toolchains without host gcc.
 - `v0.1.2` — add the Go no-comments linter and release archives.
 - `v0.1.1` — patch release with refreshed docs/stamps; no tool behavior changes.
 - `v0.1.0` — initial release.
